@@ -42,11 +42,17 @@
     $$('.add').forEach(b => {
       const q = cart.get(b.dataset.item) || 0;
       b.classList.toggle('has', q > 0);
-      $('.q', b).textContent = q;
+      if (b.parentNode.classList.contains('addw')) b.parentNode.classList.toggle('has', q > 0);
+      $('.qty', b).textContent = q;
     });
   }
   $$('.add').forEach(b => b.addEventListener('click', () => {
     cart.set(b.dataset.item, (cart.get(b.dataset.item) || 0) + 1); renderCart();
+  }));
+  $$('.sub').forEach(b => b.addEventListener('click', () => {
+    const q = (cart.get(b.dataset.item) || 0) - 1;
+    if (q > 0) cart.set(b.dataset.item, q); else cart.delete(b.dataset.item);
+    renderCart();
   }));
   if (bar) $('.clr', bar).addEventListener('click', () => { cart.clear(); renderCart(); });
 
